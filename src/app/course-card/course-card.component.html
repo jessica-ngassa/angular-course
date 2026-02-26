@@ -1,0 +1,81 @@
+<!-- <div class="course-card" [ngClass]="cardClasses()">
+
+    <div class="course-title" [ngStyle]="cardStyles()">
+       {{ index || '' + ' ' + course.description }}
+    </div>
+    @if(course.iconUrl) {
+       <img width="300" alt="Angular Logo"
+          src="{{course.iconUrl}}">
+
+    }
+    @else {
+      <h1> No image available</h1>
+    }
+
+    <div class="course-description">
+        {{course.longDescription}}
+    </div>
+
+    <ng-container>
+      <div class="course-category">
+        @switch (course.category) {
+
+          @case ('BEGINNER') {
+            <div class="category"> BEGINNER </div>
+          }
+          @case ('INTERMEDIATE') {
+            <span class="category"> INTERMEDIATE </span>
+          }
+          @case ('ADVANCED') {
+            <span class="category"> ADVANCED </span>
+          }
+          @default {
+            <div class="category"> UNKNOWN </div>
+          }
+        }
+      </div>
+
+      <button class="btn btn-primary" (click)="onCourseViewed()">View Course</button>
+    </ng-container>
+</div> -->
+
+
+<div class="course-card" [ngClass]="cardClasses()">
+
+    <div class="course-title" [ngStyle]="cardStyles()">
+       {{ index || '' + ' ' + course.description }}
+    </div>
+
+    <ng-content *ngIf="course.iconUrl; else noImage">
+    </ng-content>
+
+    <ng-template #noImage>
+      <ng-container *ngTemplateOutlet="noImageTpl; context: {description: course.description}"></ng-container>
+
+    </ng-template>
+
+
+    <ng-content select=".course-description"></ng-content>
+
+    <ng-container>
+      <div class="course-category">
+        @switch (course.category) {
+
+          @case ('BEGINNER') {
+            <div class="category"> BEGINNER </div>
+          }
+          @case ('INTERMEDIATE') {
+            <span class="category"> INTERMEDIATE </span>
+          }
+          @case ('ADVANCED') {
+            <span class="category"> ADVANCED </span>
+          }
+          @default {
+            <div class="category"> UNKNOWN </div>
+          }
+        }
+      </div>
+
+      <button class="btn btn-primary" (click)="onCourseViewed()">View Course</button>
+    </ng-container>
+</div>
